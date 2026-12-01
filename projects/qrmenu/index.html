@@ -241,12 +241,18 @@ $('#q').addEventListener('input',render);
 
 // Подсветка текущего раздела при прокрутке
 let io;
+function setOn(href){
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===href));
+  const on=document.querySelector('.tabs a.on');if(on){const tb=$('#tabs');tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}
+}
+// После клика по вкладке держим её подсвеченной, пока идёт прокрутка: нижние разделы не доезжают до верха экрана
+let pinned=0;
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a){setOn(a.getAttribute('href'));pinned=Date.now()+400}});
+// Последний раздел короткий и не доходит до зоны наблюдения — у низа страницы подсвечиваем его явно
+addEventListener('scroll',()=>{if(Date.now()<pinned){pinned=Date.now()+150;return}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const l=[...document.querySelectorAll('.tabs a')].pop();if(l)setOn(l.getAttribute('href'))}},{passive:true});
 function spy(){
   io?.disconnect();
-  io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
-    document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#c'+en.target.dataset.cat));
-    const on=document.querySelector('.tabs a.on');if(on){const tb=$('#tabs');tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}
-  }}),{rootMargin:'-130px 0px -65% 0px'});
+  io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&Date.now()>=pinned)setOn('#c'+en.target.dataset.cat)}),{rootMargin:'-130px 0px -65% 0px'});
   document.querySelectorAll('section[data-cat]').forEach(s=>io.observe(s));
   document.querySelector('.tabs a')?.classList.add('on');
 }

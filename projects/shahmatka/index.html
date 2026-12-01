@@ -261,7 +261,7 @@ document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',
 
 // Форма: без отправки на сервер, это демо
 const sel=document.getElementById('fAp');
-for(const aps of BUILD)for(const a of aps)if(a.status!=='sold')sel.add(new Option(`Корпус ${a.b+1}, № ${a.num}, ${a.rooms?a.rooms+'к':'студия'}, ${a.f} эт.`,a.b+'-'+a.num));
+for(const aps of BUILD)for(const a of aps)if(a.status!=='sold')sel.add(new Option(`Корпус ${a.b+1}, № ${a.num}, ${a.rooms?a.rooms+'к':'студия'}, ${a.f} этаж`,a.b+'-'+a.num));
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
   const o=sel.selectedOptions[0];

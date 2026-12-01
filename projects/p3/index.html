@@ -132,8 +132,8 @@ y:{k:["16,9 млн ₽","6 240","3,9%","3 050 ₽"],d:["+31%","+27%","+0,1%","+9
 const scale={w:386.4/482/10,m:1420/556/10,y:16900/758/10};
 const full={w:["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"],m:["1","5","9","13","17","21","25","30"].map(x=>x+" число"),y:["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]};
 function countTo(el,str){const m=str.match(/[\d\s]+(,\d+)?/);if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=str;return}
- const raw=m[0].trim(),dec=(raw.split(',')[1]||'').length,to=parseFloat(raw.replace(/\s/g,'').replace(',','.'));let t0=null;
- (function a(t){t0??=t;const k=Math.min(1,(t-t0)/900),v=(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU',{minimumFractionDigits:dec,maximumFractionDigits:dec});el.textContent=str.replace(raw,v);if(k<1)requestAnimationFrame(a)})(performance.now())}
+ const raw=m[0].trim(),dec=(raw.split(',')[1]||'').length,to=parseFloat(raw.replace(/\s/g,'').replace(',','.'));let t0=null;const tok=el._count={};// новый запуск останавливает прежний, иначе при быстрой смене периода цифры перезаписываются старыми
+ (function a(t){if(el._count!==tok)return;t0??=t;const k=Math.min(1,Math.max(0,(t-t0)/900)),v=(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU',{minimumFractionDigits:dec,maximumFractionDigits:dec});el.textContent=str.replace(raw,v);if(k<1)requestAnimationFrame(a)})(performance.now())}
 function show(r){const d=D[r];d.k.forEach((v,i)=>{countTo(document.getElementById('k'+(i+1)),v);const e=document.getElementById('d'+(i+1));e.textContent=d.d[i]+' к прошлому периоду';e.className=d.d[i].startsWith('−')?'dn':'up'});
  const W=600,H=230,P=8,n=d.v.length,max=110,x=i=>P+i*(W-2*P)/(n-1),y=v=>H-P-(v/max)*(H-2*P);
  const prev=d.v.map((v,i)=>Math.max(8,v*0.86-(i%3)*3));

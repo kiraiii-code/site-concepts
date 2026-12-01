@@ -177,7 +177,7 @@
         </div>
         <div class="span-6 start-7">
           <!-- data-endpoint: адрес Cloudflare Worker, см. README.md, шаг 4. Пока он пуст, форма открывает почту (стенд-ин). -->
-          <form class="form" action="mailto:zayavki@podmoga.example" method="post" enctype="text/plain" data-endpoint="" data-sending="Отправляем…" data-sent="Заявка отправлена. Перезвоним в течение часа." data-failed="Не отправилось: нет связи. Всё, что вы написали, осталось в форме, попробуйте ещё раз." novalidate>
+          <form class="form" action="mailto:zayavki@podmoga.example" method="post" enctype="text/plain" data-endpoint="" data-fix="Заполните отмеченные поля: {n}." data-sending="Отправляем…" data-sent="Заявка отправлена. Перезвоним в течение часа." data-failed="Не отправилось: нет связи. Всё, что вы написали, осталось в форме, попробуйте ещё раз." novalidate>
             <div class="field"><label for="f-name">Как к вам обращаться</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
               <p class="field__error" id="f-name-err" hidden>Напишите имя.</p></div>
@@ -237,5 +237,9 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+// Копия для портфолио: вместо почтовой программы показываем, что это демо. Проверку полей делает system.js раньше нас.
+document.addEventListener('submit',e=>{const f=e.target;if(e.defaultPrevented||!f.matches('form.form'))return;e.preventDefault();f.reset();f.querySelector('[data-form-status]').textContent='Демо: заявка не отправляется. На рабочем сайте она сразу приходит в Telegram-чат бригады.'});
+</script>
 </body>
 </html>

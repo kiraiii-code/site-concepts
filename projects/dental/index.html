@@ -263,13 +263,13 @@ addEventListener('scroll',story,{passive:true});story();
 // До / после, с одной подсказкой-покачиванием при первом показе
 const cmp=document.getElementById('cmp'),rng=cmp.querySelector('input');
 rng.addEventListener('input',()=>cmp.style.setProperty('--x',rng.value+'%'));
-if(!reduce){let done=false;new IntersectionObserver(([en],o)=>{if(en.isIntersecting&&!done){done=true;o.disconnect();let t0=null;(function a(ts){t0??=ts;const k=Math.min(1,(ts-t0)/1600),v=50+Math.sin(k*Math.PI*2)*28*(1-k);rng.value=v;cmp.style.setProperty('--x',v+'%');if(k<1)requestAnimationFrame(a)})(performance.now())}},{threshold:.6}).observe(cmp)}
+if(!reduce){let done=false;new IntersectionObserver(([en],o)=>{if(en.isIntersecting&&!done){done=true;o.disconnect();let t0=null;(function a(ts){t0??=ts;const k=Math.min(1,Math.max(0,(ts-t0)/1600)),v=50+Math.sin(k*Math.PI*2)*28*(1-k);rng.value=v;cmp.style.setProperty('--x',v+'%');if(k<1)requestAnimationFrame(a)})(performance.now())}},{threshold:.6}).observe(cmp)}
 
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%');c.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%')}));
 
 // Появление блоков и счётчики
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
- const n=e.target.querySelector('[data-count]');if(n&&!reduce){const to=+n.dataset.count;let t0=null;(function a(ts){t0??=ts;const k=Math.min(1,(ts-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(a)})(performance.now())}}),{threshold:.15});
+ const n=e.target.querySelector('[data-count]');if(n&&!reduce){const to=+n.dataset.count;let t0=null;(function a(ts){t0??=ts;const k=Math.min(1,Math.max(0,(ts-t0)/1200));n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(a)})(performance.now())}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const f=document.getElementById('f');
